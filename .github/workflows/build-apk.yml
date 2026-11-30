@@ -27,7 +27,7 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Install Capacitor & Generate Android Project
+      - name: Install Dependencies & Initialize Capacitor Android
         run: |
           npm install --save @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android || true
@@ -37,7 +37,7 @@ jobs:
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          ./gradlew assembleDebug --no-daemon --stacktrace || ./gradlew assembleDebug
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
