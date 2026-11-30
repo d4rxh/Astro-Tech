@@ -20,30 +20,27 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: 'npm'
 
-      - name: Setup Java JDK
+      - name: Setup Java JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Install Android Capacitor Tooling
-        run: |
-          npm install
-          npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init Astrova com.d4rxh.astrova --web-dir public
-          npx cap add android
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
 
-      - name: Sync Web Assets to Android
+      - name: Install Dependencies & Initialize Capacitor Android
         run: |
+          npm install --save @capacitor/core @capacitor/cli @capacitor/android
+          npx cap add android || true
           npx cap sync android
 
-      - name: Build Release APK with Gradle
+      - name: Build Debug APK with Gradle
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleDebug --no-daemon
 
       - name: Upload Debug APK Artifact
         uses: actions/upload-artifact@v4
@@ -58,19 +55,19 @@ jobs:
           tag_name: v1.0.0
           name: "Astrova v1.0.0 (Official Release APK)"
           body: |
-            ## 🌟 Astrova - Vedic Astrology & Lo Shu Numerology App
+            ## ☀️ Astrova - Vedic Astrology & Numerology App
             
             ### ✨ Included Features:
-            - 👑 **Driver (Mulank) & Conductor (Bhagyank)** Calculation
-            - 🎴 **Lo Shu 3x3 Magic Grid Matrix** & Raj Yoga Planes
-            - ⚠️ **Missing Number Planetary Remedies** (Gemstones, Rudraksha, Mantras)
-            - ✨ **Chaldean Name Numerology** Live Correction Engine
-            - 📜 **Vedic Lagna Kundli** with 12 Houses & Planetary Placements
-            - 🤖 **Inception Labs AI Astrologer** Consultation (Mercury-2)
-            - 💎 **Energized Vedic Gemstones & Yantras** Catalog
-            - 🎨 **Luxury Yellow & Luminous White** Aesthetic UI
+            - 👑 **Driver (Mulank) & Conductor (Bhagyank)** Calculations
+            - 🎴 **Sacred Lo Shu 3x3 Magic Grid** & Raj Yoga Planes
+            - ⚠️ **Missing Numbers Vedic Remedies** (Stones, Rudraksha, Mantras)
+            - ✨ **Chaldean Name Numerology** Live Testing
+            - 📜 **Vedic Lagna Kundli** with 12 Houses
+            - 🤖 **Inception Labs AI Astrologer** (Mercury-2 Integration)
+            - 💎 **Energized Gemstones Catalog**
+            - 🎨 **Luxury Yellow & Luminous White** Aesthetic
             
-            *Download and install `Astrova.apk` below.*
+            *Download `app-debug.apk` directly on your Android phone and install!*
           files: android/app/build/outputs/apk/debug/app-debug.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
