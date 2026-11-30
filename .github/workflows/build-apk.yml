@@ -33,6 +33,27 @@ jobs:
           npx cap add android || true
           npx cap sync android
 
+      - name: Resolve Kotlin Stdlib Duplicate Classes & Configure Gradle
+        run: |
+          echo "android.useAndroidX=true" >> android/gradle.properties
+          echo "android.enableJetifier=true" >> android/gradle.properties
+          
+          # Add constraints to force unified kotlin-stdlib across all subprojects
+          cat << 'EOF' >> android/app/build.gradle
+
+          configurations.all {
+              resolutionStrategy {
+                  eachDependency { DependencyResolveDetails details ->
+                      if (details.requested.group == 'org.jetbrains.kotlin') {
+                          if (details.requested.name == 'kotlin-stdlib-jdk7' || details.requested.name == 'kotlin-stdlib-jdk8') {
+                              details.useTarget "org.jetbrains.kotlin:kotlin-stdlib:${details.requested.version}"
+                          }
+                      }
+                  }
+              }
+          }
+          EOF
+
       - name: Grant Execute Permission to Gradlew
         run: chmod +x android/gradlew
 
@@ -54,7 +75,7 @@ jobs:
           tag_name: v1.0.0
           name: "Astrova v1.0.0 (Official Release APK)"
           body: |
-            ## ☀️ Astrova - Vedic Astrology & Numerology App
+            ## ☀️ Astrova - Vedic Astrology & Lo Shu Numerology App
             
             ### ✨ Included Features:
             - 👑 **Driver (Mulank) & Conductor (Bhagyank)** Calculations
