@@ -1,0 +1,76 @@
+name: Build Astrova Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Setup Java JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'zulu'
+          java-version: '17'
+
+      - name: Install Android Capacitor Tooling
+        run: |
+          npm install
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init Astrova com.d4rxh.astrova --web-dir public
+          npx cap add android
+
+      - name: Sync Web Assets to Android
+        run: |
+          npx cap sync android
+
+      - name: Build Release APK with Gradle
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --stacktrace
+
+      - name: Upload Debug APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Astrova-Debug-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+
+      - name: Create GitHub Release with APK
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/heads/main')
+        with:
+          tag_name: v1.0.0
+          name: "Astrova v1.0.0 (Official Release APK)"
+          body: |
+            ## 🌟 Astrova - Vedic Astrology & Lo Shu Numerology App
+            
+            ### ✨ Included Features:
+            - 👑 **Driver (Mulank) & Conductor (Bhagyank)** Calculation
+            - 🎴 **Lo Shu 3x3 Magic Grid Matrix** & Raj Yoga Planes
+            - ⚠️ **Missing Number Planetary Remedies** (Gemstones, Rudraksha, Mantras)
+            - ✨ **Chaldean Name Numerology** Live Correction Engine
+            - 📜 **Vedic Lagna Kundli** with 12 Houses & Planetary Placements
+            - 🤖 **Inception Labs AI Astrologer** Consultation (Mercury-2)
+            - 💎 **Energized Vedic Gemstones & Yantras** Catalog
+            - 🎨 **Luxury Yellow & Luminous White** Aesthetic UI
+            
+            *Download and install `Astrova.apk` below.*
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

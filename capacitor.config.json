@@ -1,0 +1,9 @@
+{
+  "appId": "com.d4rxh.astrova",
+  "appName": "Astrova",
+  "webDir": "public",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

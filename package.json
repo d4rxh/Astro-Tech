@@ -1,0 +1,21 @@
+{
+  "name": "astrova",
+  "version": "1.0.0",
+  "description": "Astrova - Premium Vedic Astrology, Lo Shu Numerology, Chaldean Name Science & Inception AI Consultation App",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve public",
+    "build": "echo 'Astrova build complete'"
+  },
+  "keywords": [
+    "astrology",
+    "numerology",
+    "lo-shu-grid",
+    "chaldean",
+    "kundli",
+    "gemstones",
+    "inception-ai"
+  ],
+  "author": "d4rxh",
+  "license": "MIT"
+}
