@@ -27,11 +27,38 @@ jobs:
           distribution: 'temurin'
           java-version: '21'
 
-      - name: Initialize Android App
+      - name: Install ImageMagick for App Icon Generation
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y imagemagick
+
+      - name: Initialize Android App via Capacitor
         run: |
           npm install --save @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android || true
           npx cap sync android
+
+      - name: Configure Astrova High-Resolution App Icon & Round Icon
+        run: |
+          echo "Generating Android launcher icons from official Astrova logo..."
+          
+          # Density sizes for ic_launcher
+          # mdpi: 48x48, hdpi: 72x72, xhdpi: 96x96, xxhdpi: 144x144, xxxhdpi: 192x192
+          for DENSITY in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
+            DIR="android/app/src/main/res/mipmap-${DENSITY%%:*}"
+            SIZE="${DENSITY##*:}"
+            mkdir -p "$DIR"
+            convert public/assets/astrova-logo.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher.png"
+            convert public/assets/astrova-logo.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher_round.png"
+            convert public/assets/astrova-logo.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher_foreground.png"
+          done
+
+      - name: Set App Name & Metadata in Android Resources
+        run: |
+          echo "Setting App Name to Astrova in strings.xml and AndroidManifest.xml..."
+          sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">Astrova<\/string>/g' android/app/src/main/res/values/strings.xml
+          sed -i 's/<string name="title_activity_main">.*<\/string>/<string name="title_activity_main">Astrova<\/string>/g' android/app/src/main/res/values/strings.xml
+          sed -i 's/<string name="package_name">.*<\/string>/<string name="package_name">com.d4rxh.astrova<\/string>/g' android/app/src/main/res/values/strings.xml
 
       - name: Resolve Kotlin Stdlib Duplicate Classes & Configure Gradle
         run: |
@@ -57,37 +84,47 @@ jobs:
       - name: Grant Execute Permission to Gradlew
         run: chmod +x android/gradlew
 
-      - name: Build Android Debug APK
+      - name: Build Android APK
         run: |
           cd android
           ./gradlew assembleDebug -x lint --no-daemon
 
+      - name: Prepare Named Astrova APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Astrova.apk
+          cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Astrova-v1.1.0.apk
+          ls -la android/app/build/outputs/apk/debug/
+
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Astrova-App-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Astrova-v1.1.0-APK
+          path: android/app/build/outputs/apk/debug/Astrova.apk
 
       - name: Release APK on GitHub Releases
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/heads/main')
         with:
-          tag_name: v1.0.0
-          name: "Astrova v1.0.0 (Official Release APK)"
+          tag_name: v1.1.0
+          name: "Astrova v1.1.0 (Official Release - Custom Icon & Fully Functional)"
           body: |
-            ## ☀️ Astrova - Vedic Astrology & Lo Shu Numerology App
+            ## ☀️ Astrova - Premium Vedic Astrology & Numerology Android App
             
-            ### ✨ Included Features:
-            - 👑 **Driver (Mulank) & Conductor (Bhagyank)** Calculations
-            - 🎴 **Sacred Lo Shu 3x3 Magic Grid** & Raj Yoga Planes
-            - ⚠️ **Missing Numbers Vedic Remedies** (Stones, Rudraksha, Mantras)
-            - ✨ **Chaldean Name Numerology** Live Testing
-            - 📜 **Vedic Lagna Kundli** with 12 Houses
-            - 🤖 **Inception Labs AI Astrologer** (Mercury-2 Integration)
-            - 💎 **Energized Gemstones Catalog**
-            - 🎨 **Luxury Yellow & Luminous White** Aesthetic
+            ### ✨ What's New in v1.1.0:
+            - 🌟 **Custom Astrova Gold Logo Icon**: Official launcher icon and round icon embedded across all Android screen densities.
+            - ⚡ **100% Fully Functional Mobile Interaction**: Fixed WebView module bundling so all tabs, calculations, and AI chat buttons respond instantly.
+            - 👑 **Driver (Mulank) & Conductor (Bhagyank)**: Accurate calculation with planetary lords and friendly/unfriendly numbers.
+            - 🎴 **Interactive Sacred Lo Shu 3x3 Magic Grid**: Real-time display of Golden Raj Yoga (4-5-6), Silver Raj Yoga (2-5-8), and all 8 energy planes.
+            - ⚠️ **Missing Numbers Vedic Remedies**: Prescribed Gemstones, Rudraksha mukhis, Mantras, and lifestyle fixes.
+            - 🔤 **Chaldean Name Numerology Live Tester**: Test any name in real-time with Babylonian single/compound letter spectrum.
+            - 📜 **Vedic Lagna Kundli**: North Indian Diamond Chart SVG with 12 Bhavas, planetary allocations, Nakshatra, and Dasha.
+            - 🤖 **Inception Labs AI Astrologer**: Direct integration with Mercury-2 architecture for instant question answering and stone recommendations.
+            - 💎 **Vedic Gemstones & Yantras Catalog**: Energized sacred remedies tailored to your chart.
+            - 🎨 **Luxury Yellow & Pearl White Aesthetic**: Sleek native-feel mobile UI with fixed bottom navigation bar.
             
-            *Download `app-debug.apk` directly on your Android phone and install!*
-          files: android/app/build/outputs/apk/debug/app-debug.apk
+            *Download `Astrova.apk` below and install directly on your Android phone!*
+          files: |
+            android/app/build/outputs/apk/debug/Astrova.apk
+            android/app/build/outputs/apk/debug/Astrova-v1.1.0.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
