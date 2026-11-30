@@ -27,10 +27,7 @@ jobs:
           distribution: 'zulu'
           java-version: '17'
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Dependencies & Initialize Capacitor Android
+      - name: Install Capacitor & Generate Android Project
         run: |
           npm install --save @capacitor/core @capacitor/cli @capacitor/android
           npx cap add android || true
@@ -55,7 +52,7 @@ jobs:
           tag_name: v1.0.0
           name: "Astrova v1.0.0 (Official Release APK)"
           body: |
-            ## ☀️ Astrova - Vedic Astrology & Numerology App
+            ## ☀️ Astrova - Vedic Astrology & Lo Shu Numerology App
             
             ### ✨ Included Features:
             - 👑 **Driver (Mulank) & Conductor (Bhagyank)** Calculations
