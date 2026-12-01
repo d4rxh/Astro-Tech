@@ -34,38 +34,110 @@ jobs:
 
       - name: Initialize Android App via Capacitor
         run: |
-          npm install --save @capacitor/core @capacitor/cli @capacitor/android
+          npm install --save @capacitor/core @capacitor/cli @capacitor/android @capacitor/status-bar
           npx cap add android || true
           npx cap sync android
 
-      - name: Configure Astrova High-Resolution App Icon & Round Icon
+      - name: Configure Astrova Adaptive & Legacy Launcher Icons
         run: |
-          echo "Generating Android launcher icons from official Astrova logo..."
+          echo "Generating uncropped safe-zone Android launcher icons..."
           
-          # Density sizes for ic_launcher
-          # mdpi: 48x48, hdpi: 72x72, xhdpi: 96x96, xxhdpi: 144x144, xxxhdpi: 192x192
+          # Background color matching Astrova pearl-ivory emblem
+          mkdir -p android/app/src/main/res/values
+          cat << 'EOF' > android/app/src/main/res/values/ic_launcher_background.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#FEF9E6</color>
+          </resources>
+          EOF
+
+          # Adaptive Foreground (108dp specification: mdpi 108, hdpi 162, xhdpi 216, xxhdpi 324, xxxhdpi 432)
+          for DENSITY in "mdpi:108" "hdpi:162" "xhdpi:216" "xxhdpi:324" "xxxhdpi:432"; do
+            DIR="android/app/src/main/res/mipmap-${DENSITY%%:*}"
+            SIZE="${DENSITY##*:}"
+            mkdir -p "$DIR"
+            convert public/assets/ic_launcher_foreground.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher_foreground.png"
+          done
+
+          # Legacy & Round Icons (48dp specification: mdpi 48, hdpi 72, xhdpi 96, xxhdpi 144, xxxhdpi 192)
           for DENSITY in "mdpi:48" "hdpi:72" "xhdpi:96" "xxhdpi:144" "xxxhdpi:192"; do
             DIR="android/app/src/main/res/mipmap-${DENSITY%%:*}"
             SIZE="${DENSITY##*:}"
             mkdir -p "$DIR"
-            convert public/assets/astrova-logo.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher.png"
-            convert public/assets/astrova-logo.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher_round.png"
-            convert public/assets/astrova-logo.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher_foreground.png"
+            convert public/assets/ic_launcher_legacy.png -resize "${SIZE}x${SIZE}!" "$DIR/ic_launcher.png"
+            convert public/assets/ic_launcher_legacy.png -resize "${SIZE}x${SIZE}!" \( +clone -threshold -1 -negate -fill white -draw "circle $((SIZE/2)),$((SIZE/2)) $((SIZE/2)),0" \) -alpha off -compose CopyOpacity -composite "$DIR/ic_launcher_round.png"
           done
 
-      - name: Set App Name & Metadata in Android Resources
+          # Adaptive icon XML descriptors
+          mkdir -p android/app/src/main/res/mipmap-anydpi-v26
+          cat << 'EOF' > android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/ic_launcher_background"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>
+          EOF
+          cp android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml
+
+      - name: Configure Native Window Insets (Status Bar & Cutout Fix) & App Metadata
         run: |
-          echo "Setting App Name to Astrova in strings.xml and AndroidManifest.xml..."
+          echo "Setting App Name to Astrova..."
           sed -i 's/<string name="app_name">.*<\/string>/<string name="app_name">Astrova<\/string>/g' android/app/src/main/res/values/strings.xml
           sed -i 's/<string name="title_activity_main">.*<\/string>/<string name="title_activity_main">Astrova<\/string>/g' android/app/src/main/res/values/strings.xml
           sed -i 's/<string name="package_name">.*<\/string>/<string name="package_name">com.d4rxh.astrova<\/string>/g' android/app/src/main/res/values/strings.xml
+
+          # Write MainActivity.java with native WindowInsetsCompat padding so WebView never overlaps notification/nav bar
+          MAIN_ACT="android/app/src/main/java/com/d4rxh/astrova/MainActivity.java"
+          mkdir -p "$(dirname "$MAIN_ACT")"
+          cat << 'EOF' > "$MAIN_ACT"
+          package com.d4rxh.astrova;
+
+          import android.graphics.Color;
+          import android.os.Bundle;
+          import android.view.View;
+          import androidx.core.graphics.Insets;
+          import androidx.core.view.ViewCompat;
+          import androidx.core.view.WindowCompat;
+          import androidx.core.view.WindowInsetsCompat;
+          import androidx.core.view.WindowInsetsControllerCompat;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+
+              getWindow().setStatusBarColor(Color.parseColor("#FFFDF7"));
+              getWindow().setNavigationBarColor(Color.parseColor("#FFFFFF"));
+
+              WindowInsetsControllerCompat controller = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+              if (controller != null) {
+                controller.setAppearanceLightStatusBars(true);
+                controller.setAppearanceLightNavigationBars(true);
+              }
+
+              View rootView = findViewById(android.R.id.content);
+              if (rootView != null) {
+                rootView.setBackgroundColor(Color.parseColor("#FFFDF7"));
+                ViewCompat.setOnApplyWindowInsetsListener(rootView, (v, windowInsets) -> {
+                  Insets insets = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() |
+                    WindowInsetsCompat.Type.displayCutout() |
+                    WindowInsetsCompat.Type.ime()
+                  );
+                  v.setPadding(insets.left, insets.top, insets.right, insets.bottom);
+                  return WindowInsetsCompat.CONSUMED;
+                });
+              }
+            }
+          }
+          EOF
 
       - name: Resolve Kotlin Stdlib Duplicate Classes & Configure Gradle
         run: |
           echo "android.useAndroidX=true" >> android/gradle.properties
           echo "android.enableJetifier=true" >> android/gradle.properties
-          
-          # Add constraints to force unified kotlin-stdlib across all subprojects
+
           cat << 'EOF' >> android/app/build.gradle
 
           configurations.all {
@@ -92,39 +164,34 @@ jobs:
       - name: Prepare Named Astrova APK
         run: |
           cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Astrova.apk
-          cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Astrova-v1.1.0.apk
-          ls -la android/app/build/outputs/apk/debug/
+          cp android/app/build/outputs/apk/debug/app-debug.apk android/app/build/outputs/apk/debug/Astrova-v2.0.0.apk
+          ls -lh android/app/build/outputs/apk/debug/
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Astrova-v1.1.0-APK
+          name: Astrova-v2.0.0-APK
           path: android/app/build/outputs/apk/debug/Astrova.apk
 
       - name: Release APK on GitHub Releases
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/heads/main')
         with:
-          tag_name: v1.1.0
-          name: "Astrova v1.1.0 (Official Release - Custom Icon & Fully Functional)"
+          tag_name: v2.0.0
+          name: "Astrova v2.0.0 (Redesigned UI, Safe-Area Status Bar Fix & Uncropped Icon)"
           body: |
-            ## ☀️ Astrova - Premium Vedic Astrology & Numerology Android App
-            
-            ### ✨ What's New in v1.1.0:
-            - 🌟 **Custom Astrova Gold Logo Icon**: Official launcher icon and round icon embedded across all Android screen densities.
-            - ⚡ **100% Fully Functional Mobile Interaction**: Fixed WebView module bundling so all tabs, calculations, and AI chat buttons respond instantly.
-            - 👑 **Driver (Mulank) & Conductor (Bhagyank)**: Accurate calculation with planetary lords and friendly/unfriendly numbers.
-            - 🎴 **Interactive Sacred Lo Shu 3x3 Magic Grid**: Real-time display of Golden Raj Yoga (4-5-6), Silver Raj Yoga (2-5-8), and all 8 energy planes.
-            - ⚠️ **Missing Numbers Vedic Remedies**: Prescribed Gemstones, Rudraksha mukhis, Mantras, and lifestyle fixes.
-            - 🔤 **Chaldean Name Numerology Live Tester**: Test any name in real-time with Babylonian single/compound letter spectrum.
-            - 📜 **Vedic Lagna Kundli**: North Indian Diamond Chart SVG with 12 Bhavas, planetary allocations, Nakshatra, and Dasha.
-            - 🤖 **Inception Labs AI Astrologer**: Direct integration with Mercury-2 architecture for instant question answering and stone recommendations.
-            - 💎 **Vedic Gemstones & Yantras Catalog**: Energized sacred remedies tailored to your chart.
-            - 🎨 **Luxury Yellow & Pearl White Aesthetic**: Sleek native-feel mobile UI with fixed bottom navigation bar.
-            
-            *Download `Astrova.apk` below and install directly on your Android phone!*
+            ## Astrova v2.0.0 - Refined Vedic Astrology & Numerology App
+
+            ### Major Upgrades in v2.0.0:
+            - **Zero Notification Bar Overlap**: Added native Android `WindowInsetsCompat` & `StatusBar` handling so the app sits cleanly below the status bar and above system navigation buttons.
+            - **Uncropped Adaptive Launcher Icon**: Rebuilt the Astrova gold icon with a proper `108dp` safe-zone foreground and ivory background so nothing clips on circular, squircle, or rounded launchers.
+            - **Complete Luxury Redesign**: Replaced all raw emojis with crisp custom geometric SVG icons, compact mobile Material-3 typography, and a clean alabaster & burnished gold palette.
+            - **Dynamic North Indian Kundli SVG**: Real-time house rashi numbers and planetary codes plotted inside the diamond chart.
+            - **5-Tab Material Bottom Navigation**: Overview, Numerology (Lo Shu + Chaldean segmented), Kundli, Remedies, and Inception Mercury-2 AI Guru.
+
+            *Download `Astrova.apk` below to install on your Android device.*
           files: |
             android/app/build/outputs/apk/debug/Astrova.apk
-            android/app/build/outputs/apk/debug/Astrova-v1.1.0.apk
+            android/app/build/outputs/apk/debug/Astrova-v2.0.0.apk
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

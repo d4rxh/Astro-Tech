@@ -3,445 +3,437 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Astrova - Vedic Astrology & Lo Shu Numerology</title>
+  <title>Astrova - Vedic Astrology & Numerology</title>
   <link rel="stylesheet" href="styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
 
   <div class="app-shell">
 
-    <!-- Top Native Mobile Header -->
+    <!-- Compact Top App Bar (Fits safely below Android Status Bar) -->
     <header class="app-header">
-      <div class="brand-wrapper">
-        <img src="assets/astrova-logo.png" alt="Astrova Logo" class="brand-avatar" />
-        <div class="brand-text">
-          <div class="brand-title">ASTROVA</div>
-          <div class="brand-subtitle">Vedic Numerology & AI Guru</div>
+      <div class="brand-lockup">
+        <img src="assets/astrova-logo.png" alt="Astrova" class="brand-mark" />
+        <div class="brand-copy">
+          <span class="brand-name">ASTROVA</span>
+          <span class="brand-tag">Vedic Science & AI</span>
         </div>
       </div>
-      <div class="header-status">
-        <span class="status-pulse"></span>
-        <span class="status-text">Mercury-2 Live</span>
+      <div class="ai-status-pill" id="header-ai-pill">
+        <span class="pulse-dot"></span>
+        <span>Mercury-2</span>
       </div>
     </header>
 
-    <!-- Top Quick Category Strip -->
-    <nav class="top-nav-strip">
-      <button class="tab-btn active" data-tab="tab-home">✨ Overview</button>
-      <button class="tab-btn" data-tab="tab-loshu">🎴 Lo Shu Grid</button>
-      <button class="tab-btn" data-tab="tab-chaldean">🔤 Chaldean Name</button>
-      <button class="tab-btn" data-tab="tab-kundli">📜 Vedic Kundli</button>
-      <button class="tab-btn" data-tab="tab-ai">🤖 Astrova AI</button>
-      <button class="tab-btn" data-tab="tab-remedies">💎 Gemstones</button>
-    </nav>
+    <!-- Scrollable App Viewport -->
+    <main class="app-content" id="app-scroll-area">
 
-    <!-- Scrollable Main App Content -->
-    <main class="app-content">
-
-      <!-- ================= 1. TAB: OVERVIEW ================= -->
+      <!-- ==================== 1. OVERVIEW ==================== -->
       <section id="tab-home" class="tab-pane active">
-        <!-- Input Details Card -->
-        <div class="luxury-card hero-card">
-          <div class="card-header-row">
-            <div>
-              <h2 class="card-title">☀️ Cosmic Blueprint Calculator</h2>
-              <p class="card-subtitle">Calculate 100% accurate Driver, Conductor, Lo Shu Grid & Chaldean vibration.</p>
-            </div>
-            <span class="card-icon-badge">✨</span>
-          </div>
 
-          <div class="form-grid">
-            <div class="form-group">
-              <label class="form-label">Full Name</label>
-              <input type="text" id="input-name" class="mobile-input" placeholder="e.g. Aryan Sharma" value="Aryan Sharma" />
-            </div>
-
-            <div class="form-group">
-              <label class="form-label">Date of Birth</label>
-              <input type="date" id="input-dob" class="mobile-input" value="1998-08-15" />
-            </div>
-          </div>
-
-          <button id="btn-calculate" class="btn-primary-gold">
-            <span>Calculate Cosmic Blueprint</span>
-            <span class="btn-arrow">➔</span>
-          </button>
-        </div>
-
-        <!-- Driver & Conductor Planetary Core Card -->
-        <div class="luxury-card">
-          <div class="card-header-row">
-            <div>
-              <h3 class="card-title">👑 Core Planetary Rulers</h3>
-              <p class="card-subtitle">Your soul essence and cosmic life destiny drivers.</p>
-            </div>
-          </div>
-
-          <div class="core-numbers-grid">
-            <div class="core-box">
-              <div class="number-halo" id="disp-driver">6</div>
-              <div class="core-meta">
-                <span class="core-tag">Mulank</span>
-                <h4>Driver Number</h4>
-                <p class="core-planet" id="disp-driver-planet">Venus (Shukra)</p>
+        <!-- Compact Profile & Birth Details Surface -->
+        <div class="surface-panel profile-panel">
+          <div class="profile-summary-row" id="profile-summary-bar">
+            <div class="profile-identity">
+              <div class="avatar-monogram" id="profile-initial">A</div>
+              <div class="profile-meta">
+                <div class="profile-name-disp" id="summary-name">Aryan Sharma</div>
+                <div class="profile-dob-disp" id="summary-dob">15 Aug 1998 · 12:00</div>
               </div>
             </div>
+            <button type="button" class="btn-edit-profile" id="btn-toggle-editor" aria-expanded="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Edit</span>
+            </button>
+          </div>
 
-            <div class="core-box">
-              <div class="number-halo" id="disp-conductor">5</div>
-              <div class="core-meta">
-                <span class="core-tag">Bhagyank</span>
-                <h4>Conductor Number</h4>
-                <p class="core-planet" id="disp-conductor-planet">Mercury (Budh)</p>
+          <div class="profile-editor" id="profile-editor-drawer">
+            <div class="field-stack">
+              <div class="field-item">
+                <label class="field-label" for="input-name">Full Name</label>
+                <input type="text" id="input-name" class="field-input" placeholder="e.g. Aryan Sharma" value="Aryan Sharma" />
+              </div>
+              <div class="field-row-2col">
+                <div class="field-item">
+                  <label class="field-label" for="input-dob">Birth Date</label>
+                  <input type="date" id="input-dob" class="field-input" value="1998-08-15" />
+                </div>
+                <div class="field-item">
+                  <label class="field-label" for="input-time">Birth Time</label>
+                  <input type="time" id="input-time" class="field-input" value="12:00" />
+                </div>
               </div>
             </div>
-          </div>
-
-          <div class="core-sub-row">
-            <div class="sub-item">
-              <span class="sub-label">Personal Year 2026:</span>
-              <strong class="sub-val" id="disp-personal-year">Number 6</strong>
-            </div>
-            <div class="sub-item">
-              <span class="sub-label">Chaldean Root:</span>
-              <strong class="sub-val" id="disp-chaldean-single">5 (Favorable)</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Year 2026 Forecast Card -->
-        <div class="luxury-card highlight-card">
-          <div class="card-header-row">
-            <div>
-              <h3 class="card-title">🌟 Personal Year 2026 Forecast</h3>
-              <p class="card-subtitle">Your energetic cycle in the current 9-year cosmic epoch.</p>
-            </div>
-            <span class="card-icon-badge">📅</span>
-          </div>
-          <p class="forecast-text" id="disp-year-forecast">
-            Year of Love, Family & Luxury: Domestic bliss, marriage, home renovation, magnetic beauty, and honoring responsibilities.
-          </p>
-        </div>
-
-        <!-- Lucky Compatibility Matrix -->
-        <div class="luxury-card">
-          <h3 class="card-title" style="margin-bottom: 12px;">🍀 Astro-Numero Harmonizers</h3>
-          <div class="matrix-grid">
-            <div class="matrix-item">
-              <span class="m-label">Auspicious Colors</span>
-              <span class="m-val" id="disp-lucky-colors">Diamond White, Emerald Green</span>
-            </div>
-            <div class="matrix-item">
-              <span class="m-label">Auspicious Days</span>
-              <span class="m-val" id="disp-lucky-days">Friday, Wednesday</span>
-            </div>
-            <div class="matrix-item">
-              <span class="m-label">Harmonious Numbers</span>
-              <span class="m-val highlight" id="disp-lucky-nums">6, 5, 1</span>
-            </div>
-            <div class="matrix-item">
-              <span class="m-label">Incompatible Numbers</span>
-              <span class="m-val danger" id="disp-unlucky-nums">No. 3</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 2. TAB: LO SHU GRID ================= -->
-      <section id="tab-loshu" class="tab-pane" style="display: none;">
-        <div class="luxury-card">
-          <div class="card-header-row">
-            <div>
-              <h2 class="card-title">🎴 Sacred Lo Shu 3x3 Magic Grid</h2>
-              <p class="card-subtitle">Ancient Chinese & Vedic cosmic square of elements and energy flows.</p>
-            </div>
-            <span class="card-icon-badge">☯️</span>
-          </div>
-
-          <!-- 3x3 Grid Graphic -->
-          <div class="loshu-wrapper">
-            <div id="loshu-grid-container" class="loshu-grid">
-              <!-- Dynamically rendered -->
-            </div>
-          </div>
-
-          <div class="loshu-legend">
-            <span class="legend-item"><span class="dot gold"></span> Present & Active</span>
-            <span class="legend-item"><span class="dot gray"></span> Missing Element</span>
-          </div>
-        </div>
-
-        <!-- Raj Yoga & Planes -->
-        <div class="luxury-card">
-          <h3 class="card-title">⚡ 8 Energy Planes & Raj Yogas</h3>
-          <p class="card-subtitle">Combinations that trigger Golden Raj Yog, Property, Will Power & Mind power.</p>
-          <div id="planes-list" class="planes-container" style="margin-top: 14px;">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-
-        <!-- Missing Numbers Analysis -->
-        <div class="luxury-card">
-          <h3 class="card-title">⚠️ Missing Numbers & Vedic Remedies</h3>
-          <p class="card-subtitle">Neutralize cosmic deficits through prescribed stones, Rudraksha and mantras.</p>
-          <div id="missing-numbers-container" style="margin-top: 14px;">
-            <!-- Dynamically populated -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 3. TAB: CHALDEAN NAME NUMEROLOGY ================= -->
-      <section id="tab-chaldean" class="tab-pane" style="display: none;">
-        <div class="luxury-card">
-          <div class="card-header-row">
-            <div>
-              <h2 class="card-title">🔤 Chaldean Name Vibration Analyzer</h2>
-              <p class="card-subtitle">Ancient Babylonian sound matrix (1-8) revealing compound name destiny.</p>
-            </div>
-            <span class="card-icon-badge">✨</span>
-          </div>
-
-          <div class="form-group" style="margin-top: 12px;">
-            <label class="form-label">Test Any Name Live (Spelling Optimization)</label>
-            <input type="text" id="chaldean-live-name-input" class="mobile-input" placeholder="Type a name to test vibrations..." value="Aryan Sharma" />
-          </div>
-
-          <div class="chaldean-result-box" style="margin-top: 16px;">
-            <div class="chaldean-score-row">
-              <div class="c-box">
-                <span class="c-tag">Compound Total</span>
-                <div class="c-big" id="chaldean-live-compound">32</div>
-              </div>
-              <div class="c-divider">➔</div>
-              <div class="c-box">
-                <span class="c-tag">Single Root</span>
-                <div class="c-big gold" id="chaldean-live-single">5 (Mercury)</div>
-              </div>
-            </div>
-
-            <div style="text-align: center; margin-top: 12px;">
-              <span id="chaldean-live-vibration" class="status-badge extremely-auspicious">Extremely Auspicious</span>
-            </div>
-
-            <p id="chaldean-live-meaning" class="c-meaning-text">
-              The Magician of Crowds. Boundless popularity, media influence, and commercial reach.
-            </p>
-
-            <h4 style="margin: 16px 0 8px; font-size: 13px; color: var(--gold-deep); text-align: center; text-transform: uppercase; letter-spacing: 0.5px;">Letter-by-Letter Babylonian Values</h4>
-            <div id="chaldean-letter-breakdown" class="letter-breakdown-row">
-              <!-- Dynamically populated -->
-            </div>
-          </div>
-        </div>
-
-        <div class="luxury-card">
-          <h3 class="card-title">📜 Chaldean Alphabet Key Matrix</h3>
-          <p class="card-subtitle">Sacred vibration mapping where Number 9 is omitted as the sacred Divine Crown.</p>
-          <div class="chaldean-matrix-table">
-            <div class="c-row"><span class="c-k">1</span><span class="c-v">A, I, J, Q, Y (Sun)</span></div>
-            <div class="c-row"><span class="c-k">2</span><span class="c-v">B, K, R (Moon)</span></div>
-            <div class="c-row"><span class="c-k">3</span><span class="c-v">C, G, L, S (Jupiter)</span></div>
-            <div class="c-row"><span class="c-k">4</span><span class="c-v">D, M, T (Rahu)</span></div>
-            <div class="c-row"><span class="c-k">5</span><span class="c-v">E, H, N, X (Mercury)</span></div>
-            <div class="c-row"><span class="c-k">6</span><span class="c-v">U, V, W (Venus)</span></div>
-            <div class="c-row"><span class="c-k">7</span><span class="c-v">O, Z (Ketu)</span></div>
-            <div class="c-row"><span class="c-k">8</span><span class="c-v">F, P (Saturn)</span></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 4. TAB: VEDIC KUNDLI ================= -->
-      <section id="tab-kundli" class="tab-pane" style="display: none;">
-        <div class="luxury-card">
-          <div class="card-header-row">
-            <div>
-              <h2 class="card-title">📜 Vedic Lagna Kundli Chart</h2>
-              <p class="card-subtitle">Traditional 12 Bhavas, Ascendant (Lagna), Nakshatra & Planetary allocation.</p>
-            </div>
-            <span class="card-icon-badge">🕉️</span>
-          </div>
-
-          <!-- North Indian Diamond Chart SVG -->
-          <div class="kundli-svg-container">
-            <svg viewBox="0 0 400 400" class="kundli-chart-svg">
-              <!-- Outer Square -->
-              <rect x="10" y="10" width="380" height="380" fill="#FFFDF8" stroke="#D97706" stroke-width="2.5" />
-              <!-- Diagonals -->
-              <line x1="10" y1="10" x2="390" y2="390" stroke="#D97706" stroke-width="1.8" />
-              <line x1="390" y1="10" x2="10" y2="390" stroke="#D97706" stroke-width="1.8" />
-              <!-- Inner Diamond -->
-              <polygon points="200,10 390,200 200,390 10,200" fill="none" stroke="#D97706" stroke-width="2" />
-
-              <!-- House Labels -->
-              <!-- 1st House (Lagna / Top Diamond) -->
-              <text x="200" y="100" text-anchor="middle" class="k-label-h">H1 (Lagna)</text>
-              <text x="200" y="125" text-anchor="middle" class="k-label-p">☉ Sun ☿ Mer</text>
-
-              <!-- 2nd House (Top Left Triangle) -->
-              <text x="120" y="60" text-anchor="middle" class="k-label-h">H2</text>
-              <text x="120" y="80" text-anchor="middle" class="k-label-p">☽ Moon</text>
-
-              <!-- 3rd House (Left Top Triangle) -->
-              <text x="60" y="120" text-anchor="middle" class="k-label-h">H3</text>
-
-              <!-- 4th House (Left Diamond) -->
-              <text x="100" y="200" text-anchor="middle" class="k-label-h">H4</text>
-              <text x="100" y="225" text-anchor="middle" class="k-label-p">♀ Venus</text>
-
-              <!-- 5th House (Left Bottom Triangle) -->
-              <text x="60" y="280" text-anchor="middle" class="k-label-h">H5</text>
-
-              <!-- 6th House (Bottom Left Triangle) -->
-              <text x="120" y="340" text-anchor="middle" class="k-label-h">H6</text>
-              <text x="120" y="360" text-anchor="middle" class="k-label-p">♂ Mars</text>
-
-              <!-- 7th House (Bottom Diamond) -->
-              <text x="200" y="300" text-anchor="middle" class="k-label-h">H7</text>
-              <text x="200" y="325" text-anchor="middle" class="k-label-p">♄ Saturn</text>
-
-              <!-- 8th House (Bottom Right Triangle) -->
-              <text x="280" y="340" text-anchor="middle" class="k-label-h">H8</text>
-              <text x="280" y="360" text-anchor="middle" class="k-label-p">☊ Rahu</text>
-
-              <!-- 9th House (Right Bottom Triangle) -->
-              <text x="340" y="280" text-anchor="middle" class="k-label-h">H9</text>
-
-              <!-- 10th House (Right Diamond) -->
-              <text x="300" y="200" text-anchor="middle" class="k-label-h">H10</text>
-              <text x="300" y="225" text-anchor="middle" class="k-label-p">♃ Jupiter</text>
-
-              <!-- 11th House (Right Top Triangle) -->
-              <text x="340" y="120" text-anchor="middle" class="k-label-h">H11</text>
-
-              <!-- 12th House (Top Right Triangle) -->
-              <text x="280" y="60" text-anchor="middle" class="k-label-h">H12</text>
-              <text x="280" y="80" text-anchor="middle" class="k-label-p">☋ Ketu</text>
-            </svg>
-          </div>
-
-          <div class="kundli-meta-grid" style="margin-top: 16px;">
-            <div class="k-meta-box"><span class="k-m-lbl">Ascendant (Lagna)</span><strong id="disp-lagna">Scorpio (Vrishchika)</strong></div>
-            <div class="k-meta-box"><span class="k-m-lbl">Moon Sign (Rashi)</span><strong id="disp-moon-sign">Taurus (Vrishabha)</strong></div>
-            <div class="k-meta-box"><span class="k-m-lbl">Sun Sign</span><strong id="disp-sun-sign">Leo (Simha)</strong></div>
-            <div class="k-meta-box"><span class="k-m-lbl">Birth Nakshatra</span><strong id="disp-nakshatra">Rohini</strong></div>
-          </div>
-
-          <div style="margin-top: 14px; padding: 10px 14px; background: #FEF3C7; border-radius: 12px; border: 1px solid #FDE68A;">
-            <span style="font-size: 11px; text-transform: uppercase; color: #B45309; font-weight: 700; letter-spacing: 0.5px;">Active Cosmic Period</span>
-            <div id="disp-dasha" style="font-size: 14px; font-weight: 700; color: #78350F; margin-top: 2px;">Maha Dasha of Mars / Antar Dasha of Jupiter</div>
-          </div>
-        </div>
-
-        <!-- Prescribed Gemstone from Kundli -->
-        <div class="luxury-card">
-          <h3 class="card-title">💎 Astrological Gemstone Prescription</h3>
-          <p class="card-subtitle">Recommended by Lagna Lord to elevate fortune and health.</p>
-          <div id="kundli-gem-box" style="margin-top: 12px;"></div>
-        </div>
-
-        <!-- 12 Houses Detailed Breakdown -->
-        <div class="luxury-card">
-          <h3 class="card-title">🏠 12 Vedic Houses (Bhavas) Analysis</h3>
-          <div id="kundli-houses-list" class="houses-list" style="margin-top: 12px;"></div>
-        </div>
-      </section>
-
-      <!-- ================= 5. TAB: ASTROVA AI CONSULTANT ================= -->
-      <section id="tab-ai" class="tab-pane" style="display: none;">
-        <div class="luxury-card chat-card-container">
-          <div class="card-header-row" style="margin-bottom: 8px;">
-            <div>
-              <h2 class="card-title">🤖 Astrova AI Astrologer</h2>
-              <p class="card-subtitle">Powered by Inception Labs Mercury-2 Architecture.</p>
-            </div>
-            <div class="ai-badge">Inception API</div>
-          </div>
-
-          <!-- Quick Suggestion Chips -->
-          <div class="quick-chips-scroll">
-            <button class="quick-prompt-chip" data-prompt="How is 2026 for my career and finances according to my chart?">💼 Career in 2026</button>
-            <button class="quick-prompt-chip" data-prompt="Which specific gemstone and Rudraksha should I wear for luck?">💎 Lucky Gemstone</button>
-            <button class="quick-prompt-chip" data-prompt="What remedies should I do for my missing numbers in Lo Shu Grid?">🔮 Lo Shu Remedies</button>
-            <button class="quick-prompt-chip" data-prompt="What does my Vedic Kundli and Dasha indicate for marriage and relationships?">❤️ Marriage & Kundli</button>
-          </div>
-
-          <!-- Chat Thread Container -->
-          <div class="chat-thread" id="chat-thread">
-            <div class="chat-bubble bot">
-              Namaste! I am your <strong>Astrova AI Astrologer</strong>, integrated with the Inception Labs Mercury-2 reasoning engine. I have computed your Driver, Conductor, Lo Shu Grid, and Vedic Lagna. What cosmic guidance or remedy do you seek today?
-            </div>
-          </div>
-
-          <!-- Chat Input Bar -->
-          <div class="chat-input-bar">
-            <input type="text" id="chat-input" placeholder="Ask anything about career, stone, love..." />
-            <button id="btn-send-chat" aria-label="Send">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
-              </svg>
+            <button type="button" id="btn-calculate" class="btn-gold-action">
+              <span>Analyze Cosmic Blueprint</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </button>
           </div>
         </div>
-      </section>
 
-      <!-- ================= 6. TAB: REMEDIES CATALOG ================= -->
-      <section id="tab-remedies" class="tab-pane" style="display: none;">
-        <div class="luxury-card">
-          <div class="card-header-row">
-            <div>
-              <h2 class="card-title">💎 Vedic Gemstones & Yantras</h2>
-              <p class="card-subtitle">Energized sacred remedies prescribed for your unique birth matrix.</p>
+        <!-- Core Planetary Split Band -->
+        <div class="section-header">
+          <h2 class="section-title">Planetary Blueprint</h2>
+          <span class="section-hint">Mulank & Bhagyank</span>
+        </div>
+
+        <div class="split-drivers">
+          <div class="driver-tile">
+            <div class="driver-top">
+              <span class="driver-kicker">Driver · Mulank</span>
+              <svg class="tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
             </div>
-            <span class="card-icon-badge">✨</span>
+            <div class="driver-main">
+              <span class="sacred-num" id="disp-driver">6</span>
+              <div class="driver-info">
+                <strong id="disp-driver-planet">Venus (Shukra)</strong>
+                <span id="disp-driver-lord">Shukra Dev</span>
+              </div>
+            </div>
           </div>
 
-          <div id="remedies-list" class="remedies-catalog-list" style="margin-top: 16px;">
-            <!-- Dynamically populated -->
+          <div class="driver-tile">
+            <div class="driver-top">
+              <span class="driver-kicker">Conductor · Bhagyank</span>
+              <svg class="tile-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="driver-main">
+              <span class="sacred-num" id="disp-conductor">5</span>
+              <div class="driver-info">
+                <strong id="disp-conductor-planet">Mercury (Budh)</strong>
+                <span>Destiny Path</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Metric Strip -->
+        <div class="metric-strip">
+          <button type="button" class="metric-pill" id="jump-year">
+            <span class="m-pill-lbl">Personal Year 2026</span>
+            <strong class="m-pill-val" id="disp-personal-year">Cycle 6</strong>
+          </button>
+          <button type="button" class="metric-pill" id="jump-chaldean">
+            <span class="m-pill-lbl">Chaldean Name</span>
+            <strong class="m-pill-val" id="disp-chaldean-single">5 · Favorable</strong>
+          </button>
+        </div>
+
+        <!-- Editorial Forecast Panel -->
+        <div class="surface-panel editorial-forecast">
+          <div class="forecast-head">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+            <h3>2026 Annual Cycle Reading</h3>
+          </div>
+          <p class="forecast-copy" id="disp-year-forecast">
+            Year of Love, Family & Luxury: Domestic harmony, partnerships, creative magnetism, and steady material uplift.
+          </p>
+        </div>
+
+        <!-- Cosmic Compatibility Matrix -->
+        <div class="section-header">
+          <h2 class="section-title">Harmony Matrix</h2>
+          <span class="section-hint">Daily Alignment</span>
+        </div>
+
+        <div class="surface-panel matrix-list">
+          <div class="matrix-row">
+            <span class="mx-key">Auspicious Colors</span>
+            <span class="mx-val" id="disp-lucky-colors">Diamond White, Emerald Green</span>
+          </div>
+          <div class="matrix-row">
+            <span class="mx-key">Power Days</span>
+            <span class="mx-val" id="disp-lucky-days">Friday, Wednesday</span>
+          </div>
+          <div class="matrix-row">
+            <span class="mx-key">Compatible Numbers</span>
+            <span class="mx-val good" id="disp-lucky-nums">6, 5, 1</span>
+          </div>
+          <div class="matrix-row">
+            <span class="mx-key">Friction Numbers</span>
+            <span class="mx-val warn" id="disp-unlucky-nums">No. 3</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. NUMEROLOGY (LO SHU + CHALDEAN) ==================== -->
+      <section id="tab-numero" class="tab-pane" style="display: none;">
+
+        <!-- Segmented Control -->
+        <div class="segmented-bar" role="tablist">
+          <button type="button" class="seg-btn active" data-seg="seg-loshu">Lo Shu 3x3 Grid</button>
+          <button type="button" class="seg-btn" data-seg="seg-chaldean">Chaldean Name</button>
+        </div>
+
+        <!-- Sub-view A: Lo Shu Grid -->
+        <div id="seg-loshu" class="seg-pane active">
+          <div class="surface-panel">
+            <div class="panel-title-row">
+              <div>
+                <h2 class="panel-title">Sacred Lo Shu Magic Square</h2>
+                <p class="panel-sub">Elemental plane distribution from your date of birth, Driver & Conductor.</p>
+              </div>
+            </div>
+
+            <div class="loshu-frame">
+              <div id="loshu-grid-container" class="loshu-matrix"></div>
+            </div>
+
+            <div class="loshu-key">
+              <span class="key-item"><i class="swatch active"></i> Present</span>
+              <span class="key-item"><i class="swatch missing"></i> Missing Number</span>
+            </div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">8 Energy Planes & Raj Yogas</h2>
+          </div>
+          <div class="surface-panel list-flush" id="planes-list"></div>
+
+          <div class="section-header">
+            <h2 class="section-title">Missing Numbers & Remedies</h2>
+          </div>
+          <div id="missing-numbers-container" class="missing-list"></div>
+        </div>
+
+        <!-- Sub-view B: Chaldean Name Numerology -->
+        <div id="seg-chaldean" class="seg-pane" style="display: none;">
+          <div class="surface-panel">
+            <h2 class="panel-title">Chaldean Name Vibration Tester</h2>
+            <p class="panel-sub">Test spelling variations in real time using the 1–8 Babylonian frequency matrix.</p>
+
+            <div class="field-item" style="margin-top: 12px;">
+              <label class="field-label" for="chaldean-live-name-input">Name to Analyze</label>
+              <input type="text" id="chaldean-live-name-input" class="field-input" placeholder="Type full name or brand name..." value="Aryan Sharma" />
+            </div>
+
+            <div class="chaldean-score-banner">
+              <div class="c-metric">
+                <span class="c-lbl">Compound</span>
+                <strong class="c-num" id="chaldean-live-compound">32</strong>
+              </div>
+              <div class="c-arrow">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </div>
+              <div class="c-metric">
+                <span class="c-lbl">Single Root</span>
+                <strong class="c-num accent" id="chaldean-live-single">5 · Mercury</strong>
+              </div>
+              <div class="c-badge-wrap">
+                <span id="chaldean-live-vibration" class="tone-badge auspicious">Extremely Auspicious</span>
+              </div>
+            </div>
+
+            <p class="chaldean-desc" id="chaldean-live-meaning"></p>
+
+            <div class="letter-strip-title">Letter Resonance Breakdown</div>
+            <div id="chaldean-letter-breakdown" class="letter-strip"></div>
+          </div>
+
+          <div class="section-header">
+            <h2 class="section-title">Babylonian Alphabet Key</h2>
+            <span class="section-hint">9 Reserved as Sacred</span>
+          </div>
+          <div class="surface-panel key-grid-2col">
+            <div class="key-cell"><span class="k-digit">1</span><span class="k-chars">A, I, J, Q, Y · Sun</span></div>
+            <div class="key-cell"><span class="k-digit">2</span><span class="k-chars">B, K, R · Moon</span></div>
+            <div class="key-cell"><span class="k-digit">3</span><span class="k-chars">C, G, L, S · Jupiter</span></div>
+            <div class="key-cell"><span class="k-digit">4</span><span class="k-chars">D, M, T · Rahu</span></div>
+            <div class="key-cell"><span class="k-digit">5</span><span class="k-chars">E, H, N, X · Mercury</span></div>
+            <div class="key-cell"><span class="k-digit">6</span><span class="k-chars">U, V, W · Venus</span></div>
+            <div class="key-cell"><span class="k-digit">7</span><span class="k-chars">O, Z · Ketu</span></div>
+            <div class="key-cell"><span class="k-digit">8</span><span class="k-chars">F, P · Saturn</span></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==================== 3. VEDIC KUNDLI ==================== -->
+      <section id="tab-kundli" class="tab-pane" style="display: none;">
+
+        <div class="surface-panel">
+          <div class="panel-title-row">
+            <div>
+              <h2 class="panel-title">North Indian Lagna Kundli</h2>
+              <p class="panel-sub">12 Bhava house placements calculated for your birth date & time.</p>
+            </div>
+          </div>
+
+          <!-- Dynamic North Indian Diamond Chart SVG -->
+          <div class="kundli-svg-wrap">
+            <svg viewBox="0 0 360 360" class="kundli-svg" aria-label="Vedic Lagna Kundli Chart">
+              <rect x="6" y="6" width="348" height="348" rx="4" fill="#FFFDF8" stroke="#C9820A" stroke-width="1.8" />
+              <line x1="6" y1="6" x2="354" y2="354" stroke="#E2B96F" stroke-width="1.2" />
+              <line x1="354" y1="6" x2="6" y2="354" stroke="#E2B96F" stroke-width="1.2" />
+              <polygon points="180,6 354,180 180,354 6,180" fill="none" stroke="#C9820A" stroke-width="1.5" />
+
+              <!-- House 1 (Top center diamond) -->
+              <text x="180" y="72" text-anchor="middle" class="k-rashi" id="svg-h1-rashi">1</text>
+              <text x="180" y="96" text-anchor="middle" class="k-planet" id="svg-h1-planets"></text>
+              <text x="180" y="148" text-anchor="middle" class="k-house-tag">LAGNA</text>
+
+              <!-- House 2 (Top left upper triangle) -->
+              <text x="95" y="34" text-anchor="middle" class="k-rashi" id="svg-h2-rashi">2</text>
+              <text x="95" y="54" text-anchor="middle" class="k-planet" id="svg-h2-planets"></text>
+
+              <!-- House 3 (Left top upper triangle) -->
+              <text x="42" y="92" text-anchor="middle" class="k-rashi" id="svg-h3-rashi">3</text>
+              <text x="46" y="112" text-anchor="middle" class="k-planet" id="svg-h3-planets"></text>
+
+              <!-- House 4 (Left center diamond) -->
+              <text x="92" y="176" text-anchor="middle" class="k-rashi" id="svg-h4-rashi">4</text>
+              <text x="92" y="198" text-anchor="middle" class="k-planet" id="svg-h4-planets"></text>
+
+              <!-- House 5 (Left bottom triangle) -->
+              <text x="42" y="268" text-anchor="middle" class="k-rashi" id="svg-h5-rashi">5</text>
+              <text x="46" y="288" text-anchor="middle" class="k-planet" id="svg-h5-planets"></text>
+
+              <!-- House 6 (Bottom left triangle) -->
+              <text x="95" y="318" text-anchor="middle" class="k-rashi" id="svg-h6-rashi">6</text>
+              <text x="95" y="338" text-anchor="middle" class="k-planet" id="svg-h6-planets"></text>
+
+              <!-- House 7 (Bottom center diamond) -->
+              <text x="180" y="264" text-anchor="middle" class="k-rashi" id="svg-h7-rashi">7</text>
+              <text x="180" y="288" text-anchor="middle" class="k-planet" id="svg-h7-planets"></text>
+
+              <!-- House 8 (Bottom right triangle) -->
+              <text x="265" y="318" text-anchor="middle" class="k-rashi" id="svg-h8-rashi">8</text>
+              <text x="265" y="338" text-anchor="middle" class="k-planet" id="svg-h8-planets"></text>
+
+              <!-- House 9 (Right bottom triangle) -->
+              <text x="318" y="268" text-anchor="middle" class="k-rashi" id="svg-h9-rashi">9</text>
+              <text x="314" y="288" text-anchor="middle" class="k-planet" id="svg-h9-planets"></text>
+
+              <!-- House 10 (Right center diamond) -->
+              <text x="268" y="176" text-anchor="middle" class="k-rashi" id="svg-h10-rashi">10</text>
+              <text x="268" y="198" text-anchor="middle" class="k-planet" id="svg-h10-planets"></text>
+
+              <!-- House 11 (Right top triangle) -->
+              <text x="318" y="92" text-anchor="middle" class="k-rashi" id="svg-h11-rashi">11</text>
+              <text x="314" y="112" text-anchor="middle" class="k-planet" id="svg-h11-planets"></text>
+
+              <!-- House 12 (Top right triangle) -->
+              <text x="265" y="34" text-anchor="middle" class="k-rashi" id="svg-h12-rashi">12</text>
+              <text x="265" y="54" text-anchor="middle" class="k-planet" id="svg-h12-planets"></text>
+            </svg>
+          </div>
+
+          <div class="kundli-stat-grid">
+            <div class="k-stat"><span class="k-s-lbl">Ascendant (Lagna)</span><strong id="disp-lagna">Scorpio</strong></div>
+            <div class="k-stat"><span class="k-s-lbl">Moon Sign (Rashi)</span><strong id="disp-moon-sign">Taurus</strong></div>
+            <div class="k-stat"><span class="k-s-lbl">Sun Sign</span><strong id="disp-sun-sign">Leo</strong></div>
+            <div class="k-stat"><span class="k-s-lbl">Nakshatra</span><strong id="disp-nakshatra">Rohini</strong></div>
+          </div>
+
+          <div class="dasha-bar">
+            <span class="dasha-lbl">Active Dasha</span>
+            <strong class="dasha-val" id="disp-dasha">Maha Dasha of Mars</strong>
+          </div>
+        </div>
+
+        <div class="section-header">
+          <h2 class="section-title">Lagna Gemstone Prescription</h2>
+        </div>
+        <div id="kundli-gem-box"></div>
+
+        <div class="section-header">
+          <h2 class="section-title">12 Houses (Bhavas) Table</h2>
+        </div>
+        <div class="surface-panel list-flush" id="kundli-houses-list"></div>
+      </section>
+
+      <!-- ==================== 4. REMEDIES & GEMSTONES ==================== -->
+      <section id="tab-remedies" class="tab-pane" style="display: none;">
+        <div class="section-header" style="margin-top: 2px;">
+          <h2 class="section-title">Prescribed Vedic Remedies</h2>
+          <span class="section-hint">Tailored to Your Chart</span>
+        </div>
+        <p class="section-intro">Energized gemstones, Himalayan Rudraksha mukhis, and geometric Yantras computed from your Lagna Lord and missing Lo Shu numbers.</p>
+        <div id="remedies-list" class="remedies-stack"></div>
+      </section>
+
+      <!-- ==================== 5. ASTROVA AI CONSULTANT ==================== -->
+      <section id="tab-ai" class="tab-pane tab-pane-chat" style="display: none;">
+        <div class="chat-shell">
+          <div class="chat-top-strip">
+            <div class="chat-persona">
+              <span class="chat-orb">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+              </span>
+              <div>
+                <div class="chat-title">Astrova Vedic AI</div>
+                <div class="chat-sub">Chart-aware guidance · Inception Mercury-2</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="prompt-rail">
+            <button type="button" class="prompt-chip" data-prompt="How is 2026 for my career and finances based on my chart?">2026 Career Outlook</button>
+            <button type="button" class="prompt-chip" data-prompt="Which specific gemstone and Rudraksha should I wear for luck?">Lucky Gemstone</button>
+            <button type="button" class="prompt-chip" data-prompt="What remedies should I follow for my missing Lo Shu numbers?">Missing Number Cure</button>
+            <button type="button" class="prompt-chip" data-prompt="What does my Kundli and Chaldean number indicate for marriage and compatibility?">Marriage & Compatibility</button>
+          </div>
+
+          <div class="chat-thread" id="chat-thread">
+            <div class="chat-bubble bot">
+              Namaste. I am your <strong>Astrova Vedic Consultant</strong>. I already have your Mulank, Bhagyank, Lo Shu Grid, Chaldean vibration, and Lagna Kundli loaded. Ask me about career, marriage, finances, or personalized gemstone remedies.
+            </div>
+          </div>
+
+          <div class="chat-composer">
+            <input type="text" id="chat-input" placeholder="Ask about career, gemstones, kundli..." autocomplete="off" />
+            <button type="button" id="btn-send-chat" aria-label="Send message">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            </button>
           </div>
         </div>
       </section>
 
     </main>
 
-    <!-- Fixed Native Mobile Bottom Navigation Bar -->
-    <nav class="bottom-nav-bar">
-      <button class="nav-item active" data-tab="tab-home">
-        <span class="nav-icon">✨</span>
+    <!-- Material 3 Bottom Navigation Bar (5 Crisp Destinations, SVG Icons, Zero Emojis) -->
+    <nav class="bottom-nav" aria-label="Primary Navigation">
+      <button type="button" class="nav-item active" data-tab="tab-home">
+        <span class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+        </span>
         <span class="nav-label">Overview</span>
       </button>
 
-      <button class="nav-item" data-tab="tab-loshu">
-        <span class="nav-icon">🎴</span>
-        <span class="nav-label">Lo Shu</span>
+      <button type="button" class="nav-item" data-tab="tab-numero">
+        <span class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></svg>
+        </span>
+        <span class="nav-label">Numerology</span>
       </button>
 
-      <button class="nav-item" data-tab="tab-chaldean">
-        <span class="nav-icon">🔤</span>
-        <span class="nav-label">Chaldean</span>
-      </button>
-
-      <button class="nav-item" data-tab="tab-kundli">
-        <span class="nav-icon">📜</span>
+      <button type="button" class="nav-item" data-tab="tab-kundli">
+        <span class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="1"/><polygon points="12 3 21 12 12 21 3 12"/></svg>
+        </span>
         <span class="nav-label">Kundli</span>
       </button>
 
-      <button class="nav-item" data-tab="tab-ai">
-        <span class="nav-icon">🤖</span>
-        <span class="nav-label">AI Guru</span>
+      <button type="button" class="nav-item" data-tab="tab-remedies">
+        <span class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>
+        </span>
+        <span class="nav-label">Remedies</span>
       </button>
 
-      <button class="nav-item" data-tab="tab-remedies">
-        <span class="nav-icon">💎</span>
-        <span class="nav-label">Remedies</span>
+      <button type="button" class="nav-item" data-tab="tab-ai">
+        <span class="nav-pill">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+        </span>
+        <span class="nav-label">AI Guru</span>
       </button>
     </nav>
 
   </div>
 
-  <!-- Rock-solid Standalone Bundle with Zero External Imports -->
   <script src="app.bundle.js"></script>
 </body>
 </html>
